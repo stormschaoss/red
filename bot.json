@@ -1,0 +1,18 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
+
+client.once('ready', () => console.log('Bot online!'));
+
+client.on('messageCreate', msg => {
+  if (msg.content === '!verify') {
+    msg.channel.send({
+      embeds: [{
+        title: '✅ Clique aqui para verificar',
+        description: '[Clique aqui para verificar sua conta]https://discord.gg/3YKfMHNa)',
+        color: 0x5865f2
+      }]
+    });
+  }
+});
+
+client.login('SEU_TOKEN_AQUI');
